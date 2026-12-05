@@ -225,6 +225,17 @@
                 <label><input type="checkbox" id="tileDuration" checked> Duration</label>
             </div>
 
+            <div class="tile-checks sound-setting">
+                <div>
+                    <span id="soundLabel" class="field-label">Sound</span>
+                    <div id="soundStatus" aria-live="polite">Connect to change sound</div>
+                </div>
+                <div class="segmented" id="soundToggle" role="group" aria-labelledby="soundLabel" aria-describedby="soundStatus">
+                    <button class="seg" data-value="on" type="button" title="Unmute treadmill beeps" aria-pressed="false" disabled>ON</button>
+                    <button class="seg" data-value="off" type="button" title="Mute treadmill beeps" aria-pressed="false" disabled>OFF</button>
+                </div>
+            </div>
+
             <span class="field-label">Incline calibration</span>
             <p class="modal-hint">Auto starts from a built-in reference measured at 3–4.5 kph and estimates nearby speeds from it. It learns your own motor load whenever the toggle is set by hand, and that learning takes over within about a minute. For the best results walk 30 s or more at your usual speed on 0% and again on 7%, then switch to Auto.</p>
             <div id="calibrationList" class="calibration-list"></div>

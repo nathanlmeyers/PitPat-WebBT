@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-    BLE, STATE, USER_ID_BYTES, FRAME_FIELDS,
+    BLE, STATE, USER_ID_BYTES, FRAME_FIELDS, SOUND_OFF, SOUND_ON,
     decodeNotification, decodeExtended, verifyChecksum, toHex, makePacket,
     stepCounterDelta,
 } from '../lib/protocol.js';
@@ -126,6 +126,23 @@ function fromHex(hex) {
     for (let i = 0; i < a.length; i++) a[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
     return new DataView(a.buffer);
 }
+
+test('sound commands match the 23-byte wire frames with valid checksums', () => {
+    const frames = [
+        [SOUND_OFF, '6a 17 f1 00 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 01 f7 43'],
+        [SOUND_ON, '6a 17 f1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 e7 43'],
+    ];
+    for (const [bytes, expected] of frames) {
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        assert.ok(bytes instanceof Uint8Array);
+        assert.equal(bytes.length, 23);
+        assert.equal(bytes[0], BLE.START_BYTE);
+        assert.equal(bytes[1], bytes.length);
+        assert.equal(bytes[22], BLE.END_BYTE);
+        assert.equal(toHex(view), expected.toUpperCase());
+        assert.equal(verifyChecksum(view), true);
+    }
+});
 
 /** Seal a hand-built frame: write the declared length, checksum, terminator. */
 function seal(bytes) {

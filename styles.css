@@ -546,6 +546,16 @@ input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
     max-width: 90vw;
 }
 .toast[hidden] { display: none; }
+.toast-retry {
+    margin-inline-start: 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 4px 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
 
 /* ---- Settings button, chart, presets, modal ---- */
 
@@ -676,6 +686,11 @@ polyline.chart-steps { fill: none; }
     cursor: pointer;
 }
 .tile-checks input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.sound-setting { gap: 14px; align-items: center; }
+#soundStatus { color: var(--text-muted); font-size: 12px; }
+#soundToggle { justify-self: start; }
+#soundToggle .seg:disabled { opacity: 0.48; cursor: not-allowed; }
 
 /* Lifetime totals (History tab) */
 .lifetime {
