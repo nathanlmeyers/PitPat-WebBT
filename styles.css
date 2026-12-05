@@ -32,7 +32,8 @@ html, body {
 }
 button { font-family: inherit; }
 button, input { -webkit-tap-highlight-color: transparent; }
-:where(button, input, [role="tab"]):focus-visible {
+:where(button, input, [role="tab"]):focus-visible,
+a.github-link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -41,6 +42,29 @@ button, input { -webkit-tap-highlight-color: transparent; }
     max-width: 760px;
     margin: 0 auto;
     padding: 36px 28px 80px;
+}
+
+.app-footer {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.github-link {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    opacity: 0.65;
+}
+.github-link:hover,
+.github-link:focus-visible {
+    opacity: 1;
+}
+.github-link:hover {
+    background: var(--surface-2);
 }
 
 .app-header {

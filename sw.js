@@ -15,7 +15,7 @@
 // with an older copy.
 // =============================================================================
 
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v7';
 // Cache Storage is shared across the whole origin. On GitHub Pages that origin
 // hosts every other project too, so we only ever touch caches we named.
 const CACHE_PREFIX = 'pitpat-shell-';
@@ -29,6 +29,7 @@ const ASSETS = [
     './manifest.json',
     './icon.svg',
     './icon-maskable.svg',
+    './GitHub_Invertocat_White.svg',
     './lib/protocol.js',
     './lib/units.js',
     './lib/sessions.js',
